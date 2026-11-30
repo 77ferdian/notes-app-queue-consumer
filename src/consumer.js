@@ -17,6 +17,7 @@ const init = async () => {
   });
 
   channel.consume('export:notes', listener.listen, { noAck: true });
+  console.log(`Consumer berjalan pada queue export:notes`);
 };
 
 init();
