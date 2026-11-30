@@ -2,7 +2,9 @@ import { Pool } from 'pg';
 
 class NotesService {
   constructor() {
-    this._pool = new Pool();
+    this._pool = new Pool({
+      ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false,
+    });
   }
 
   async getNotes(userId) {
